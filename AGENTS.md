@@ -57,12 +57,11 @@ something a frame can't. Keep both; the guide's "Frames" section has the rules.
 
 Declare what the plugin can do in `contributes.operations` and register each handler with `ctx.operations.register` (see `src/backend/operations.ts`). Every surface then finds it on its own: Operations Center, Automations, the CLI, the phone app and the command palette. Read the Operations section of PLUGIN-GUIDE.md before adding one.
 
-## Layouts and themes
+## What stays stable
 
-A plugin can also be a layout (`contributes.layouts`, capability `ui:layout`, `app.registerLayout` in the
-frontend, shell state from `useShell()`) or add themes (`contributes.themes`, capability `ui:theme`, one CSS
-file per theme scoped under `.<id>`). A theme only plugin has no `src/`: just `manifest.json`, `themes/*.css`,
-`locales/` and a test that runs `validateThemeCss()`. The guide's "Layouts and themes" section has the rules.
+Use only what `node_modules/@termix-ssh/plugin-sdk/stable-api.json` lists. Frames run on a frozen plugin kit
+inside Termix, and anything not on that list can change without notice. Layouts and themes are not allowed:
+Termix refuses plugins that declare `ui:layout`, `ui:theme`, `contributes.layouts` or `contributes.themes`.
 
 ## Done means
 

@@ -16,7 +16,7 @@
 
 ## Overview
 
-[Termix](https://github.com/Termix-SSH/Termix) is self-hosted, plugin-based server management, and every feature outside the core is a plugin. This template is a small Hello World plugin you can copy to start your own. It has one of each thing most plugins need, set up the same way as the official plugins.
+[Termix](https://github.com/Termix-SSH/Termix) is self-hosted server management. The main features are built in, and anyone can add more with a plugin listed in the [community registry](https://github.com/Termix-SSH/Termix-Registry). This template is a small Hello World plugin you can copy to start your own. It has one of each thing most plugins need.
 
 <br />
 
@@ -87,7 +87,17 @@ No secrets are needed. The workflow records GitHub build provenance for the `.tm
 
 Once a version is released, you can submit it to the [Termix community registry](https://github.com/Termix-SSH/Termix-Registry). The Release run's summary shows the `sha256` to put in your submission. Every version is reviewed by a person before it is listed. See the [guide](https://docs.termix.site/develop/community-registry).
 
-Once it is listed, admins who turn on the community registry in Plugins, Registries can install it from Browse.
+Once it is listed, admins who turn on the community registry on the Plugins page can install it from Browse.
+
+## Taking over an old official plugin
+
+The old official plugins are no longer maintained. To take one over, fork its repo, keep its id, copy this template's `.github/workflows/release.yml` into the fork and submit it with `"adopts": "<id>"`. Admins then see you as the new maintainer and can switch to your version without losing their data. The steps and rules are in the registry's [CONTRIBUTING.md](https://github.com/Termix-SSH/Termix-Registry/blob/main/CONTRIBUTING.md).
+
+## What stays stable
+
+Plugin screens run on a frozen plugin kit that ships inside Termix, so core can change its own look without breaking yours. `stable-api.json` in `@termix-ssh/plugin-sdk` lists everything a plugin can rely on. Nothing on it is removed or changed without at least 6 months notice in that file, with the date and what to use instead. A security fix is the only exception.
+
+Plugins can't replace the app layout or add themes. Termix has one look, in dark and light.
 
 ## Sponsors
 
