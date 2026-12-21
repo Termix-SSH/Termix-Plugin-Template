@@ -24,7 +24,7 @@ Plugins for [Termix](https://github.com/Termix-SSH/Termix) are made by community
 
 <br />
 
-## What's in it
+## Features
 
 - A tab you open from the sidebar
 - Two API routes behind a permission
@@ -38,7 +38,7 @@ Plugins for [Termix](https://github.com/Termix-SSH/Termix) are made by community
 
 <br />
 
-## Getting started
+## Getting Started
 
 You need Node 24 and a Termix server you're an admin on.
 
@@ -91,7 +91,7 @@ No secrets needed. The workflow records GitHub build provenance for the `.tmxplu
 
 <br />
 
-## Submitting to the registry
+## Submitting
 
 Once a version is released, you can submit it to the [community registry](https://github.com/Termix-SSH/Termix-Registry). The Release run's summary shows the `sha256` to put in your submission. A person reviews every version before it gets listed. See the [submitting guide](https://docs.termix.site/develop/community-registry).
 
@@ -101,7 +101,7 @@ To take over one of the old official plugins, fork its repo, keep its id, copy t
 
 <br />
 
-## What stays stable
+## Stability
 
 Plugin screens run on a frozen plugin kit that ships inside Termix, so Termix can change its own look without breaking yours. `stable-api.json` in `@termix-ssh/plugin-sdk` lists everything a plugin can rely on. Nothing on it gets removed or changed without at least 6 months notice in that file, with the date and what to use instead. The only exception is a security fix.
 
