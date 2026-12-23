@@ -19,3 +19,11 @@ The docs for this plugin are in [docs/](docs/), and `docs` in `manifest.json` li
 ## Releases
 
 Release from a `dev-X.Y.Z` branch with the Release workflow, then submit the version to the [community registry](https://github.com/Termix-SSH/Termix-Registry/blob/main/CONTRIBUTING.md). Never edit or remove a migration that already shipped. Add new ones after it.
+
+## Tests and license
+
+`npm run test` runs locally and on every pull request. Every new feature and bug fix adds or updates a test.
+
+By contributing you agree that your work is licensed under Apache 2.0 and that you have the right to give it, as
+[GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license)
+say.
