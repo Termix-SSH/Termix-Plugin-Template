@@ -7,8 +7,8 @@ type NotesTable = any;
 
 /**
  * The actions this plugin declares in contributes.operations. Once registered,
- * they show up in Operations Center, Automations, the CLI and the phone app
- * with no other wiring.
+ * they show up in the phone app, the API and plugins that run other plugins'
+ * actions with no other wiring.
  */
 export function registerOperations(
   ctx: PluginContext,

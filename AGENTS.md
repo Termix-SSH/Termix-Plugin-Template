@@ -10,6 +10,8 @@ and it matches the SDK version installed here. If it is missing, run `npm instal
 the SDK is older than 1.0.6: run `npm install -D @termix-ssh/plugin-sdk@latest` or read
 https://docs.termix.site/develop instead.
 
+`PLUGIN-API.md` next to it lists every `ctx` and `app` call with its type and what it does (SDK 2.14 and newer).
+
 If the guide and the SDK's TypeScript types disagree, the types are right.
 
 ## First time setup
@@ -55,7 +57,7 @@ something a frame can't. Keep both; the guide's "Frames" section has the rules.
 
 ## Actions
 
-Declare what the plugin can do in `contributes.operations` and register each handler with `ctx.operations.register` (see `src/backend/operations.ts`). Every surface then finds it on its own: Operations Center, Automations, the CLI, the phone app and the command palette. Read the Operations section of PLUGIN-GUIDE.md before adding one.
+Declare what the plugin can do in `contributes.operations` and register each handler with `ctx.operations.register` (see `src/backend/operations.ts`). The phone app, the API and plugins that run other plugins' actions then find it on their own. Read the Operations section of PLUGIN-GUIDE.md before adding one.
 
 ## What stays stable
 
@@ -65,7 +67,8 @@ Termix refuses plugins that declare `ui:layout`, `ui:theme`, `contributes.layout
 
 ## Done means
 
-- `npm test`, `npm run typecheck`, `npm run validate`, `npm run build` and `npm run format:check` pass
+- `npm test`, `npm run typecheck`, `npm run build`, `npm run validate` and `npm run format:check` pass
+  (`validate` checks the built files, so build first)
 - `npx termix-plugin migrations --check` passes
 - New UI text is in `locales/en.json`, new routes have an `@openapi` block and a test
 - New routes and sockets have an entry in `authz.json` (the guide's "Authorization table" section)
