@@ -159,7 +159,7 @@ For a paid sponsor spot, email [mail@termix.site](mailto:mail@termix.site).
 
 ## Support
 
-Report bugs or ideas for the template in this repo's [issues](https://github.com/Termix-SSH/Termix-Plugin-Template/issues/new/choose). Problems with Termix itself go in the [Termix repo](https://github.com/Termix-SSH/Termix/issues/new/choose).
+Report bugs or feature requests for the template in this repo's [issues](https://github.com/Termix-SSH/Termix-Plugin-Template/issues/new/choose). Problems with Termix itself go in the [Termix repo](https://github.com/Termix-SSH/Termix/issues/new/choose).
 
 Questions about making plugins? Join the [Discord](https://discord.gg/jVQGdvHDrf) server.
 
