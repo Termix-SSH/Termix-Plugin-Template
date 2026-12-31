@@ -43,15 +43,16 @@ Plugins for [Termix](https://github.com/Termix-SSH/Termix) are made by community
 You need Node 24 and a Termix server you're an admin on.
 
 1. Click Use this template on GitHub to make your own repo, then clone it.
-2. In `manifest.json`, change `id`, `name`, `description`, `author`, `repository` and `docs`. The id is lowercase with dashes, like `my-plugin`. Then search the repo for `hello-world`, `hello_world` and `Hello World` and rename them to match: `package.json`, `locales/en.json`, the index name in `src/backend/tables.ts`, the API paths in `src/backend/routes.ts`, the tab id in `src/frontend/index.tsx` and the tests.
+2. In `manifest.json`, change `id`, `name`, `description`, `author`, `repository` and `docs`. The id is lowercase with dashes, like `my-plugin`. Then search the repo for `hello-world`, `hello_world` and `Hello World` and rename every one to match: the tab, operation and signal ids in `manifest.json`, `package.json`, `authz.json`, `locales/en.json`, `src/`, `tests/`, `docs/index.md` and `CONTRIBUTING.md`.
 3. Install the packages, then delete `migrations/` and make it again for your id:
 
    ```bash
    npm install
    npm run migrations
+   npm run format
    ```
 
-4. In Termix, open Settings, then General, and turn on Plugin developer mode. Then make an API key under Settings, API keys.
+4. In Termix, open Settings, then Plugins, and turn on Plugin developer mode under Advanced (before Termix 27.1.0 it is in Settings, General). Then make an API key with Full access under Settings, API keys.
 5. Build and install the plugin on your server. It rebuilds and reinstalls every time you save a file:
 
    ```bash
@@ -63,8 +64,8 @@ You need Node 24 and a Termix server you're an admin on.
    ```bash
    npm test
    npm run typecheck
-   npm run validate
    npm run build
+   npm run validate
    ```
 
 7. Write your docs in `docs/`. `docs/index.md` is the page people see first. Settings, permissions, environment variables and the API reference get added for you from `manifest.json` and the `@openapi` comments on your routes.

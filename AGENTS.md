@@ -22,8 +22,10 @@ user for the plugin's id, name and description, then:
 1. In `manifest.json`, set `id`, `name`, `description`, `author`, `repository`, `docs`, `category`,
    `icon` and `features`. The id is lowercase with dashes and can't change after the first release.
 2. Rename every `hello-world`, `hello_world` and `Hello World` to match: `package.json`,
-   `locales/en.json`, the index name in `src/backend/tables.ts`, the API paths in `src/backend/routes.ts`,
-   the tab id in `src/frontend/index.tsx`, the tests, `docs/index.md`, `CONTRIBUTING.md` and `README.md`.
+   `authz.json`, `locales/en.json`, the tab, operation and signal ids in `manifest.json`, the index name in
+   `src/backend/tables.ts`, the API paths in `src/backend/routes.ts`, the operation ids in
+   `src/backend/operations.ts`, the tab id in `src/frontend/index.tsx`, the tests, `docs/index.md`,
+   `CONTRIBUTING.md` and `README.md`. Then run `npm run format`.
 3. Delete `migrations/` and run `npm run migrations` so the tables use the new id.
 4. Replace the example notes feature with the real one, and fill in "About this plugin" below.
 

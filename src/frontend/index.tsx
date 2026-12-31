@@ -60,6 +60,7 @@ function createTab(app: TermixApp) {
             className="flex-1 border border-border bg-transparent px-2 py-1"
             value={draft}
             placeholder={t("tab.placeholder")}
+            aria-label={t("tab.placeholder")}
             onChange={(event) => setDraft(event.target.value)}
           />
           <button type="submit" className="border border-border px-3 py-1">
