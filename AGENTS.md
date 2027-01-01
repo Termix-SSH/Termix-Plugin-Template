@@ -57,6 +57,10 @@ The frontend runs in a sandboxed frame that reaches only its own routes. `tests/
 (`checkFrameApp`) and `frame-views.test.ts` (`checkFrameViews`) fail when the plugin registers or reads
 something a frame can't. Keep both; the guide's "Frames" section has the rules.
 
+To change a plugin setting for the user, call `app.requestSettingsChange` from a click (Termix 27.1.0 and newer,
+check that it exists). Termix asks the user first. To add or remove single items of a list, send `edits` instead of
+`values`, and only when `app.settingsChangeFeatures?.listEdits` is true.
+
 ## Actions
 
 Declare what the plugin can do in `contributes.operations` and register each handler with `ctx.operations.register` (see `src/backend/operations.ts`). The phone app, the API and plugins that run other plugins' actions then find it on their own. Read the Operations section of PLUGIN-GUIDE.md before adding one.
